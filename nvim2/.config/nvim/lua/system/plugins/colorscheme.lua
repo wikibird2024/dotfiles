@@ -1,7 +1,7 @@
 -- =============================================================================
 -- ACTIVE THEME — change this one line to switch
 -- =============================================================================
-local active = "abyss" -- onedark | gruvbox
+local active = "onedark" -- onedark | gruvbox
 
 -- =============================================================================
 -- THEME REGISTRY
@@ -184,7 +184,7 @@ local themes = {
                 bold                   = false,
                 transparent_background = false,
                 treesitter             = true,
-                palette                = "abyss",  -- abyss | abyss-boreal
+                palette                = "abyss-boreal",  -- abyss | abyss-boreal
             })
         end,
     },
