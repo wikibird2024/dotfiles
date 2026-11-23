@@ -147,3 +147,16 @@ function tma {
         tmux attach -t "$session_name"
     fi
 }
+
+# Kill a tmux session. Usage: tmk [name]
+# No name: pick from the `tmux ls` list in fzf, same as tma.
+function tmk {
+    local session_name="$1"
+    if [ -z "$session_name" ]; then
+        local session_list
+        session_list=$(tmux ls 2>/dev/null) || { echo "No tmux sessions."; return 1; }
+        session_name=$(fzf --reverse --height 40% --prompt "kill> " <<<"$session_list" | cut -d: -f1)
+        [ -z "$session_name" ] && return 0
+    fi
+    tmux kill-session -t "$session_name"
+}

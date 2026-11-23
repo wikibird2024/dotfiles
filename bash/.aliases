@@ -128,7 +128,7 @@ alias rmp='python3 main.py'
 # ============================ 💻 TMUX ============================
 alias tmls='tmux ls'
 alias tm='tmux'
-# tma: function in .bash_functions (fzf picker)
+# tma, tmk: functions in .bash_functions (fzf picker: attach, kill)
 alias tmn='tmux new -s '
 alias tmk-s='tmux kill-session -t '
 alias tmd='tmux detach'
