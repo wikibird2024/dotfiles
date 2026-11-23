@@ -22,5 +22,5 @@
 - [Judge by effect, not usage](feedback_judge_by_effect_not_usage.md) — rate skills/tools by outcomes after each run (acted on, complaints), not by how often used
 - [Tell panes apart](feedback_tell_panes_apart.md) — Neovim bg must differ from terminal bg + app icons in pane headers; same theme everywhere makes panes mix up (xfce, 2026-10-29)
 - [Clean up clipboard tests](feedback_clipboard_tests_cleanup.md) — never leave `xclip -i`/wl-copy owners running; a leftover xclip hijacked Claude pastes on niri (2026-10-29)
-- [Company lock rule: 1 min](project_company_lock_rule.md) — screen locks after 1 min idle on niri and GNOME (gsettings not in repo; new machines need it)
+- [Company lock rule: 1 min](project_company_lock_rule.md) — GNOME locks at 1 min; niri = black cover 1 min + lock 2 min (Hao's choice 2026-11-21)
 - [Disk full: tracker loop](project_disk_full_tracker_loop.md) — 2026-11-19 SSD 100% from tracker log spam; tracker masked, journal 500M cap, snaps retain=2

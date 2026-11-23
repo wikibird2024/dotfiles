@@ -2,8 +2,9 @@
 # (not enabled: GNOME locks by itself). Restarts whenever it quits, so the lock never
 # silently stops; its messages: journalctl --user -u niri-swayidle
 #   1 min idle: auto-shutdown starts its countdown (only if turned on, power menu Mod+X)
-#   2 min: black cover (scripts/screen-cover; any key/mouse closes it at once, no password)
-#   1 min: lock (company rule: 1 min)   6 min: screens off   before sleep: lock
+#   1 min: black cover (scripts/screen-cover; any key/mouse closes it at once, no password)
+#   2 min: lock (niri only, set 2026-11-21; GNOME keeps its 1 min lock)
+#   6 min: screens off   before sleep: lock
 # Any logind "idle" block lock (systemd-inhibit --what=idle) turns ALL these timers
 # off, the lock too: use "shutdown" locks to keep the PC on (auto-shutdown busy).
 # The cover runs with "&": -w makes swayidle wait for each command, and the cover
@@ -20,8 +21,8 @@ After=graphical-session.target
 Slice=session.slice
 ExecStart=/usr/bin/swayidle -w \
     timeout 60 "%h/.local/bin/auto-shutdown idle" resume "%h/.local/bin/auto-shutdown resume" \
-    timeout 120 "%h/.config/niri/scripts/screen-cover &" resume "pkill -u %u -f '^python3 .*/screen-cover$$'" \
-    timeout 60 "%h/.config/niri/scripts/shell lock" \
+    timeout 60 "%h/.config/niri/scripts/screen-cover &" resume "pkill -u %u -f '^python3 .*/screen-cover$$'" \
+    timeout 120 "%h/.config/niri/scripts/shell lock" \
     timeout 360 "niri msg action power-off-monitors" \
     before-sleep "%h/.config/niri/scripts/shell lock"
 # also after a clean exit (code 0): on 2026-10-22 it quit that way at a lock and stayed

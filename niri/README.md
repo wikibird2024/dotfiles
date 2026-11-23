@@ -32,7 +32,7 @@ niri/.config/systemd/user/{app.slice.d,tmux-spawn-.scope.d}/memory-limit.conf
 niri/.config/systemd/user/niri.service.d/needs-dbus.conf
                             # niri stops with the session bus, so it can't block the next login
 niri/.config/systemd/user/niri-{waybar,swayidle}.service
-                            # bar and idle timer (5-min lock) when Noctalia is missing; started by
+                            # bar and idle timer (2-min lock) when Noctalia is missing; started by
                             # scripts/shell, restarted after a crash
 noctalia/.config/noctalia/
 └── bar.toml                # bar tweaks (workspace names as labels)
@@ -221,7 +221,7 @@ is saved in `~/.local/state/niri/shell` (not in the repo), so each machine keeps
 | Mod + V | clipboard history (cliphist + fuzzel) |
 | Mod + Y | pick a wallpaper from `~/Pictures/wallpaper` (swaybg) |
 | Mod + X | power menu (fuzzel): lock, log out, suspend, reboot, power off, auto shutdown on/off |
-| Mod + Alt + L | swaylock; black cover after 2 min (any input closes it, no password), auto-lock after 1 min (company rule), screens off after 6 min (swayidle) |
+| Mod + Alt + L | swaylock; black cover after 1 min (any input closes it, no password), auto-lock after 2 min (GNOME: 1 min), screens off after 6 min (swayidle) |
 | volume / brightness / media keys | wpctl / brightnessctl / playerctl, OSD with a bar from swaync (top middle, not kept in the panel) |
 
 Colors follow the `theme` profile (`theme <name>` recolors the bar, launcher,

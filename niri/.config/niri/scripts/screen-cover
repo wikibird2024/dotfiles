@@ -2,7 +2,7 @@
 # Black cover over every monitor while the PC is idle, so nobody reads the
 # screen. Not a lock: any key, click or mouse move closes it at once, no
 # password (the monitors stay on, so there is no slow wake).
-# niri-swayidle.service starts it at 2 min idle and stops it on any input;
+# niri-swayidle.service starts it at 1 min idle and stops it on any input;
 # it also closes by itself on input, in case swayidle restarted meanwhile.
 # Needs gtk-layer-shell for Python: gir1.2-gtklayershell-0.1 (apt),
 # gtk-layer-shell + python-gobject (pacman).
