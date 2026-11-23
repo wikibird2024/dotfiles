@@ -133,8 +133,8 @@ environment {
   // Qt5-style QT_IM_MODULE=fcitx path. QT_IM_MODULE / XMODIFIERS (from
   // ~/.xprofile) stay for Qt5 and X11 apps.
   QT_IM_MODULES "wayland;fcitx"
-  // ~/.profile sets these to ibus for GNOME (IBus + Bamboo there). Under niri
-  // fcitx5 (+ Bamboo) is the input method: GTK apps use Wayland's text-input,
+  // GNOME uses fcitx5 + Bamboo too since 2026-11-23 (~/.profile, outside this
+  // repo, sets GTK_IM_MODULE=fcitx there). Under niri GTK apps use Wayland's text-input,
   // so GTK_IM_MODULE is unset; Qt5 and X11 apps talk to fcitx directly.
   GTK_IM_MODULE null
   QT_IM_MODULE "fcitx"

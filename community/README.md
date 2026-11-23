@@ -55,9 +55,13 @@ and remove the row here.
 | 🟢 | [DietrichGebert/ponytail](workflow-dietrichgebert-ponytail.md) | "Lazy senior dev": least code, never skips checks; review/audit commands | 2026-10-24 |
 | 🟢 | [cloudflare/security-audit-skill](workflow-cloudflare-security-audit-skill.md) | 6-phase security audit, each finding checked by a fresh agent | 2026-10-28 |
 | 🟢 | [multica-ai/andrej-karpathy-skills](workflow-multica-ai-andrej-karpathy-skills.md) | One CLAUDE.md, 4 Karpathy rules; 4 taken into ours (tried) | 2026-10-28 |
+| 🟢 | [github/spec-kit](workflow-github-spec-kit.md) | Rules → spec → clarify → plan → tasks; ideas for `/design-plan` | 2026-11-23 |
+| 🟢 | [Fission-AI/OpenSpec](workflow-fission-ai-openspec.md) | One small folder per change, kept as a decision record | 2026-11-23 |
 | 🟡 | [addyosmani/agent-skills](workflow-addyosmani-agent-skills.md) | `/spec` → `/ship` skills, install one at a time | 2026-10-24 |
 | 🟡 | [obra/superpowers](workflow-obra-superpowers.md) | Plan → TDD → subagent → verify pack; borrow ideas, plugin stays off | 2026-10-24 |
 | 🟡 | [morganlinton/BeautifulRust](workflow-morganlinton-beautifulrust.md) | Idiomatic Rust skills: write, review, port + clippy config | 2026-10-28 |
+| 🟡 | [buildermethods/agent-os](https://github.com/buildermethods/agent-os) | Team standards injected into specs; overlaps our rules; no note yet | 2026-11-23 |
+| 🔴 | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | Many role agents (PM, architect…); heavy for one dev; license unclear; no note | 2026-11-23 |
 
 ### understand-
 
@@ -149,3 +153,4 @@ next scan of a topic is its last date here.
 | 2026-11-06 | check worktrunk | 3 | 1 repo | note added; worktrunk, McuBuddy, ternima installed on request |
 | 2026-11-10 | all | 1 | ~30 repos, 14 kept | index rows: embedded-hil-loop, stmob, agent-browser |
 | 2026-11-14 | check claude-howto | 3 | 1 repo | note added; 2 Try next rows (learn subagents, sandbox, worktrees) |
+| 2026-11-23 | planning skills | 2 | ~40 repos, 8 kept | spec-kit, OpenSpec; index rows (no note) for agent-os, BMAD |
