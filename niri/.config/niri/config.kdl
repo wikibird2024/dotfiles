@@ -351,6 +351,10 @@ spawn-at-startup "fcitx5" "-d" "--replace"
 // Keep what you copied after its app closes: on Wayland the copied data lives in
 // that app (copy a file in Thunar, close Thunar, and the paste was empty). Both shells.
 spawn-at-startup "wl-clip-persist" "--clipboard" "regular"
+// "Show in folder" (browsers, VS Code) asks the D-Bus name org.freedesktop.FileManager1.
+// Nautilus and Thunar both offer it and D-Bus picks Nautilus; a Thunar running first
+// holds the name, so those open Thunar. niri only: GNOME keeps Nautilus. Both shells.
+spawn-at-startup "thunar" "--daemon"
 
 window-rule {
     match app-id="dev.noctalia.Noctalia"
