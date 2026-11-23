@@ -13,7 +13,7 @@
 - [Waybar helper scripts](project_waybar_helper_scripts.md) — waybar ignores SIGPIPE: bar helpers must exit on failed write or they pile up
 - [History rewrite 2026-10-05](project_history_rewrite_2026_10_05.md) — dotfiles force-pushed twice (keys removed, 433→252 squashed); other clones must reset --hard origin/main
 - [niri screenshots use Flameshot](project_niri_screenshots_flameshot.md) — Flameshot 13.3 via --raw | wl-copy; Print = copy, Mod+Insert = niri screenshot to save; its own Ctrl+C never works on niri
-- [systemd drop-ins vs stow](project_systemd_dropin_stow.md) — symlinked *.service.d folder is ignored; niri.service has oomd avoid (2026-10-08 logouts)
+- [systemd drop-ins vs stow](project_systemd_dropin_stow.md) — symlinked drop-in folder is ignored (app.slice.d broke until 2026-11-23); oomd pressure kill off + build job caps
 - [niri pacstall depends on mako](project_niri_pacstall_mako_dep.md) — never apt-remove mako-notifier (removes niri); simulate apt remove first
 - [Fewer lines, more contrast](feedback_fewer_lines_more_contrast.md) — line-heavy screens are hard to read; dimmed unfocused panes helped (2026-10-10); prefer shading over borders
 - [Community-first research](feedback_community_first_research.md) — survey existing OSS before proposing custom tooling; custom build is the fallback

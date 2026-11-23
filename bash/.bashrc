@@ -155,6 +155,15 @@ export CMAKE_GENERATOR="Ninja"
 # 2. Always export compile_commands.json for clangd/LSP
 export CMAKE_EXPORT_COMPILE_COMMANDS="ON"
 
+# 3. Build jobs fit in one tmux pane's memory limit (6G slow, 8G kill; see
+#    niri/.config/systemd/user/tmux-spawn-.scope.d). About 1.5 GB per job.
+#    cargo and ninja run 16 jobs by default (one per core), which fills the RAM;
+#    plain make runs 1, so it is left alone.
+#    More speed for one build: CARGO_BUILD_JOBS=8 cargo build (the pane limit still holds).
+#    `cmake --build` reads CMAKE_BUILD_PARALLEL_LEVEL; plain `ninja` does not (use -j4).
+export CARGO_BUILD_JOBS=4
+export CMAKE_BUILD_PARALLEL_LEVEL=4
+
 
 # Flutter + Android SDK (kept on /mnt/storage, home disk is small)
 export FLUTTER_SDK_ROOT=/mnt/storage/HaoTran/sdk

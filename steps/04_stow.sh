@@ -58,10 +58,16 @@ done
 # `systemctl --user enable` write into it, so it must not be a link into the repo.
 # Drop-in folders (*.service.d) must be real folders too: systemd skips a
 # drop-in folder that is a symlink, so stow must link the files inside instead.
-mkdir -p "$HOME/.config/systemd/user" "$HOME/.config/systemd/user/niri.service.d" \
-    "$HOME/.config/systemd/user/swaync.service.d" \
-    "$HOME/.config/systemd/user/app.slice.d" \
-    "$HOME/.config/systemd/user/tmux-spawn-.scope.d"
+# A folder stow already linked must go first: `mkdir -p` on it does nothing
+# (app.slice.d was a link from 2026-11-19 to 11-23, so its limits never loaded).
+SYSTEMD_USER_DIR="$HOME/.config/systemd/user"
+for dropin_dir in niri.service.d swaync.service.d app.slice.d tmux-spawn-.scope.d; do
+    if [ -L "$SYSTEMD_USER_DIR/$dropin_dir" ]; then
+        rm "$SYSTEMD_USER_DIR/$dropin_dir"
+        log_warn "~/.config/systemd/user/$dropin_dir was a folder link (systemd skips it); now a real folder."
+    fi
+    mkdir -p "$SYSTEMD_USER_DIR/$dropin_dir"
+done
 
 # ── Memory: no mass kills by systemd-oomd ────────────────────
 # Ubuntu makes oomd watch memory pressure on the whole login. Past its limit it
@@ -77,6 +83,18 @@ if [ -f "$OOMD_DEFAULTS" ] && [ "$(cat "$OOMD_OVERRIDE_FILE" 2>/dev/null)" != "$
     echo "$OOMD_OVERRIDE" | sudo tee "$OOMD_OVERRIDE_FILE" >/dev/null
     sudo systemctl daemon-reload
     log_ok "systemd-oomd no longer watches memory pressure on the login."
+fi
+
+# Without oomd, the kernel's MGLRU guards against thrashing (the desktop
+# freezing while RAM is full): pages used in the last 1000 ms are never
+# evicted, so the kernel kills one process early instead. 1000 is the value
+# the kernel docs give (admin-guide/mm/multigen_lru). Set at every boot.
+MIN_TTL_RULE_FILE=/etc/tmpfiles.d/mglru-min-ttl.conf
+MIN_TTL_RULE='w /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000'
+if [ -f /sys/kernel/mm/lru_gen/min_ttl_ms ] && [ "$(cat "$MIN_TTL_RULE_FILE" 2>/dev/null)" != "$MIN_TTL_RULE" ]; then
+    echo "$MIN_TTL_RULE" | sudo tee "$MIN_TTL_RULE_FILE" >/dev/null
+    sudo systemd-tmpfiles --create "$MIN_TTL_RULE_FILE"
+    log_ok "Kernel thrashing guard on (lru_gen min_ttl_ms=1000)."
 fi
 
 # A real (non-symlink) ~/.vimrc makes stow refuse the vim package; keep it

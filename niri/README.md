@@ -26,7 +26,9 @@ niri/.config/satty/         # screenshot editor settings (Print without Flamesho
 niri/.config/systemd/user/{app.slice.d,tmux-spawn-.scope.d}/memory-limit.conf
                             # out of memory: the kernel kills one process, the desktop stays
                             # (see who: journalctl -k -g oom-kill); oomd's pressure watch on the
-                            # login is off, set by steps/04_stow.sh
+                            # login is off and the kernel thrashing guard (lru_gen min_ttl_ms=1000)
+                            # is on, both set by steps/04_stow.sh (sudo). cargo and cmake builds
+                            # use 4 jobs (bash/.bashrc) to fit in one pane's limit
 niri/.config/systemd/user/niri.service.d/needs-dbus.conf
                             # niri stops with the session bus, so it can't block the next login
 niri/.config/systemd/user/niri-{waybar,swayidle}.service
