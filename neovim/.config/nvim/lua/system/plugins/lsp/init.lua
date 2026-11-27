@@ -63,6 +63,9 @@ return {
 		})
 
 		local servers = { "texlab", "pyright", "clangd", "lua_ls", "bashls", "ruff", "typos_lsp", "taplo", "roslyn_ls", "kotlin_lsp", "yamlls", "lemminx" }
+		if vim.fn.executable("verible-verilog-ls") == 1 then
+			table.insert(servers, "verible")
+		end
 		for _, name in ipairs(servers) do
 			local ok, server_mod = pcall(require, "system.plugins.lsp.servers." .. name)
 			if ok and type(server_mod.setup) == "function" then

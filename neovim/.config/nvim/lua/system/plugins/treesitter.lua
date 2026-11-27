@@ -9,6 +9,7 @@ return {
 			local ensure_installed = {
 				"c",
 				"cpp",
+				"systemverilog",
 				"rust",
 				"python",
 				"lua",

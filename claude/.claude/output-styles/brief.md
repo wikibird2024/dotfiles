@@ -31,4 +31,4 @@ The reader's first language is not English: short, plain words are read fastest.
 - No long bullet lines with bold lead-ins, no paragraph longer than 2 lines.
 - When work is left, end with one "Next step" line.
 - Never shorten error output, failing tests, safety warnings or what was not checked.
-- The rules in CLAUDE.md still apply (the English check block first, names, coding rules).
+- The rules in CLAUDE.md still apply (the English check block last, names, coding rules).

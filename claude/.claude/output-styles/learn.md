@@ -19,4 +19,4 @@ plain words, short sentences, one idea per sentence.
 - End with **Try it yourself**: one small task the user can do to check they got it.
 - Tables with short cells and status lights (🟢 🟡 🔴 ⚪) where something is compared or listed.
 - Never hide errors, failing tests or what was not checked.
-- The rules in CLAUDE.md still apply (the English check block first, names, coding rules).
+- The rules in CLAUDE.md still apply (the English check block last, names, coding rules).

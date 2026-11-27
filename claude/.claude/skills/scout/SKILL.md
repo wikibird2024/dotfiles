@@ -1,7 +1,7 @@
 ---
 name: scout
-description: Scout open source for new or trending repos worth using (agent tools, skills, MCP servers, embedded/STM32 debug tools, Neovim plugins, Rust CLIs), filter them by fit for us, explain the best ones, and draft or refresh notes in dotfiles/community/. Use for "/scout", "what's hot / new / trending in open source", "check repo <owner>/<repo>", "recheck our community notes". Read only until the user says yes.
-argument-hint: "[topic] [level 1|2|3] | check <owner/repo> | recheck"
+description: Scout open source for new or trending repos worth using (agent tools, skills, MCP servers, embedded/STM32 debug tools, Neovim plugins, Rust CLIs), filter them by fit for us, explain the best ones, and draft or refresh notes in dotfiles/community/. Topic `jobs` scans the job market instead (embedded, FPGA, chip, telecom) for skills in demand, skill gap, matching jobs, technology trends. Use for "/scout", "/scout jobs", "job market", "what skills do employers want", "what should I learn for my career", "what's hot / new / trending in open source", "check repo <owner>/<repo>", "recheck our community notes". Read only until the user says yes.
+argument-hint: "[topic] [level 1|2|3] | jobs [field|trends|link] | check <owner/repo> | recheck"
 ---
 
 # Scout
@@ -18,9 +18,11 @@ Arguments: `$ARGUMENTS`
 | `/scout <topic> [1\|2]` | that topic, at that level |
 | `/scout check <owner/repo>` | level 3 on one repo |
 | `/scout recheck [topic]` | new snapshot rows for the notes we have |
+| `/scout jobs [field\|trends\|link]` | job market, not repos: read [references/jobs.md](references/jobs.md) and follow it instead of steps 1-6 |
 
-Topics: `agent`, `embedded`, `editor`, `rust`, `all`. Any other word is a
-free search term (for example `/scout kicad 2`).
+Topics: `agent`, `embedded`, `editor`, `rust`, `all`. `jobs` is never
+part of `all`. Any other word is a free search term (for example
+`/scout kicad 2`).
 
 ## Hard rules
 

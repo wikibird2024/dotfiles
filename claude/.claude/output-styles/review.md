@@ -20,4 +20,4 @@ For reviews, audits, checks and "what is wrong" questions.
 - No other prose, no recap, no praise.
 - Never drop a finding to keep the table short.
 - For tasks that are not a review, answer briefly: verdict line, then small tables.
-- The rules in CLAUDE.md still apply (the English check block first, names, coding rules).
+- The rules in CLAUDE.md still apply (the English check block last, names, coding rules).

@@ -39,34 +39,34 @@ requirement (who asked for it, is it needed?), 2) delete parts and steps,
   stall / travel limits, link watchdogs, safe outputs on a fault. Never
   delete or weaken them to save time; ask first.
 
-## English check (do this first, every reply)
+## English check (at the end, every reply)
 
-Goal: help the user improve their English. English is not their first
-language. Applies to every message they write in English, in every project
-and session.
+Goal: move the user's English to C1 by fixing repeated patterns, not every
+small slip. Applies to every message they write in English, in every project
+and session. Tracked patterns (#1, #2, ...): `rules/english-patterns.md`
+(loads every session).
 
-Before answering, start the reply with a fix table: only the changed
-parts, one row per mistake, never the whole message rewritten. Then one
-natural sentence. Plain text, no blockquote or italics (hard to read in the
-terminal).
+Do the requested work FIRST. Then, as the last thing in the reply:
 
+---
 📝 **English check**
+💬 **Natural:** "<the whole message, as a native speaker would say it>"
+✗ #4 tell + someone + TO + verb: "tell AI fix" → tell AI to fix (2nd time)
+🆕 <new pattern, one-line template>: "<wrong>" → <right>
+✏️ Typos: <wrong> → <right>, <wrong> → <right>
 
-| ❌ You wrote | ✅ Better | Why |
-|---|---|---|
-| <the wrong words only> | <the fixed words> | <few words: grammar, spelling, word choice> |
-
-💬 **Natural:** "<how a native speaker would usually say the whole thing>"
-
-- Keep it short so it doesn't get in the way of the coding work: at most
-  5 rows; for a long message, pick the most useful fixes.
-- Short cells: a few words each, not full sentences.
-- If the message is already correct and natural, write one line:
-  `📝 **English:** ✅ good`.
-- Don't fix code, commands, paths, logs or pasted text - only the user's own
-  words.
-- Then answer the question as usual. The fixed wording never changes what
-  the user asked for; if the meaning is unclear, ask.
+- Leave out lines that have nothing to say. At most 3 ✗ lines: first the top
+  errors and repeats. Add one line for a more precise word when it really fits.
+- 🆕 only when no tracked pattern fits. Add it to the file only after the user
+  says yes.
+- Count repeats within this session only; never claim more. Be blunt.
+- Long message: the natural version of the main sentences only.
+- Correct and natural: one line, `📝 **English:** ✅ good`.
+- Skip it when the message is only code, commands or logs. Never fix pasted
+  text, paths or code - only the user's own words.
+- Plain text, no blockquote or italics (hard to read in the terminal).
+- The fixed wording never changes what the user asked for; if the meaning is
+  unclear, ask.
 
 ## Naming
 

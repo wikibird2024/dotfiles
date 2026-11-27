@@ -5,7 +5,6 @@
     ]
   },
   "model": "opus",
-  "outputStyle": "Brief",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -173,11 +172,15 @@
       }
     }
   },
+  "outputStyle": "Brief",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
+  },
+  "remote": {
+    "defaultEnvironmentId": "env_01NJSKgFSLaKgsuNFJTkhihc"
   },
   "tui": "fullscreen",
   "theme": "auto",
@@ -216,8 +219,5 @@
       "**Org-specific CLIs**: None configured — project-specific CLI is `hvtt` (uv-run, this repo only), plus `uv` tooling",
       "routine under this repo's hvtt/, tests/sample_projects/, docs/ prefixes for build, test, lint and bench-test commands documented in CLAUDE.md"
     ]
-  },
-  "remote": {
-    "defaultEnvironmentId": "env_01NJSKgFSLaKgsuNFJTkhihc"
   }
 }

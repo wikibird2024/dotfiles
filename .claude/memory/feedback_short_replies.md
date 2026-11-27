@@ -12,4 +12,4 @@ Every reply: result first, then at most one small table or 3 bullets, then one "
 
 **Why:** 2026-11-03 the user said long replies go unread and that repeating how to reply every time is tiring ("don't tell me long text that I won't read").
 
-**How to apply:** applies to scout reports, reviews and status too. Keep the English-check block to 1–2 lines. Put details in files or notes, not in chat; say "details?" to offer more. Related: [[feedback-fewer-lines-more-contrast]].
+**How to apply:** applies to scout reports, reviews and status too. English check goes at the END of the reply, only lines that say something (CLAUDE.md rule, 2026-11-25). Put details in files or notes, not in chat; say "details?" to offer more. Related: [[feedback-fewer-lines-more-contrast]].
