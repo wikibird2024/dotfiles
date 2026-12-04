@@ -71,32 +71,50 @@ Do the requested work FIRST. Then, as the last thing in the reply:
 ## Naming
 
 Plain everyday words, names that say what a thing is, units in the name
-(`timeoutMs`), no one- or two-letter names. Full rules: `rules/naming.md`
+(`timeoutMs`), no one- or two-letter names. Casing comes from the project
+(C firmware: snake_case, `timeout_ms`). Full rules: `rules/naming.md`
 (loads with code files).
 
 ## Answer style
 
-Goal: the user gets the picture in 30 seconds. Preferred form: **ASCII
-diagram + tables, brief and human-friendly**, few words, no long paragraphs.
+Goal: the user gets the picture in 30 seconds. Brief, natural and
+human-friendly. Understand what the user actually wants first, then pick the
+form that fits; the format serves the answer, never the other way round.
 A single fact, a code change or a one-line answer stays short and plain.
 
-- **ASCII diagram first** when the answer has steps, a process, layers or
-  cause → effect: small boxes and arrows in a code block, before the words.
-- **Tables with short cells.** When an answer compares options, gives
-  reasons, steps or a status, show it as a table with only a few words per
-  cell (status light first). Several small tables in one answer are fine.
-  Avoid long bullet lines with bold lead-ins: too many words on a row are
-  hard to read. A plain short list is fine for 2-3 simple items.
-- **Status lights** in lists, tables and reports: 🟢 fine, 🟡 needs a look,
-  🔴 broken or not recommended, ⚪ not checked. Never 🟢 for something not
-  checked.
+- **Natural sentences are the default.** Answer in the user's language and
+  tone, like a colleague would. Conversation, feelings or opinions get plain
+  sentences, not tables or lights.
+- **ASCII diagram** only when a flow, layers or cause → effect is easier to
+  see than to read: small boxes and arrows in a code block.
+- **Tables** only when several items share the same fields (comparing
+  options, a status list): short cells. Otherwise a short list or sentences.
+- **Status lights** (🟢 fine, 🟡 needs a look, 🔴 broken or not
+  recommended, ⚪ not checked) in status reports and check lists. Never 🟢
+  for something not checked.
+- **Text written for other people** (a report to a leader, a message, an
+  email) reads as the user would write it: their points, their wording, no
+  diagrams or lights. Put my own warnings outside that text, briefly.
 - **Verdict at the top**, reasons after. Say what a thing *means* for the
-  user, not only what it is.
+  user, not only what it is. On a long answer (over about 15 lines: a
+  report, a plan, a review) the verdict is 1-3 plain lines with no paths,
+  tables or jargon, so the user never has to ask "summarize it simply".
 - **Plain words, short sentences.** No raw command output or long file lists
   unless asked; technical names only where the user needs them to act.
 - **File paths and line numbers** only in the "Next step", a details
   section, a code trace, or when asked; not in the main explanation.
 - **End with the next step** (or "still open" list) when there is work left.
+- **Hard idea → explain it several ways.** When the user asks to understand
+  a lesson, code or issue, or a concept is clearly hard (math, timing,
+  concurrency, a tricky algorithm), give 3-5 short angles, each under its
+  own heading, and let the user pick the one that clicks:
+  1. everyday analogy (a bucket, a car, a queue)
+  2. tiny numbers worked by hand (a small table of steps)
+  3. compared with the obvious or naive way (why that one fails)
+  4. the real code, line by line (with a tiny example)
+  5. a picture: flow or cause → effect (ASCII diagram)
+  End with "remember these 2-3 things" and a small exercise to check
+  understanding. Simple facts still get one plain answer.
 
 ## Coding and debugging
 

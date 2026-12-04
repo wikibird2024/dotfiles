@@ -513,6 +513,8 @@ binds {
     Mod+Grave hotkey-overlay-title="Serial Console (scratchpad)" { spawn-sh "~/.config/niri/scripts/scratchpad"; }
     // Focus-or-launch: jump to the app if open (again = next window), else start it
     Mod+B hotkey-overlay-title="Browser (focus or launch)" { spawn-sh "~/.config/niri/scripts/focus-or-launch '^firefox(_firefox)?$' firefox"; }
+    // Second Firefox profile ("Hao Tran"); Mod+B opens the default work profile. New window each press.
+    Mod+Shift+B hotkey-overlay-title="Firefox: Hao Tran profile" { spawn "firefox" "--profile" "/home/greystone/snap/firefox/common/.mozilla/firefox/MRM55mAP.Profile 2"; }
     Mod+P hotkey-overlay-title="PDF / datasheet (focus or launch)" { spawn-sh "~/.config/niri/scripts/focus-or-launch '^(sioyek|org.pwmt.zathura)$' \"$(command -v sioyek || echo zathura)\""; }
 
     // === Security ===

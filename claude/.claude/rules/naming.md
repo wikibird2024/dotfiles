@@ -14,8 +14,12 @@ the user asks.
 ## Main rule
 
 **A name tells the reader what it is and why it is there, at first read,
-without opening the code.** Check every new name with these 5 questions
-(casing in the examples follows the project's own style):
+without opening the code.** Check every new name with these 5 questions.
+
+This file is about the words in a name, not its casing. Casing comes from
+the project: C firmware is snake_case (`rules/c-code-style.md`: `timeout_ms`,
+`is_homed`), Qt C++ is camelCase. The examples below are camelCase only to
+show the words.
 
 | # | Question | Confusing | Clear |
 |---|---|---|---|
