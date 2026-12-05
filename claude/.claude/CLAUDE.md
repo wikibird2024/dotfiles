@@ -104,6 +104,7 @@ A single fact, a code change or a one-line answer stays short and plain.
 - **File paths and line numbers** only in the "Next step", a details
   section, a code trace, or when asked; not in the main explanation.
 - **End with the next step** (or "still open" list) when there is work left.
+  Steps go in a table: Step / Who / Do / Expect (one short row each).
 - **Hard idea → explain it several ways.** When the user asks to understand
   a lesson, code or issue, or a concept is clearly hard (math, timing,
   concurrency, a tricky algorithm), give 3-5 short angles, each under its
@@ -132,3 +133,12 @@ A single fact, a code change or a one-line answer stays short and plain.
   not checked (for example: needs a bench test on hardware).
 - **Keep changes small and on topic.** No unrequested refactors, renames or
   "improvements" mixed into a fix; list them as suggestions instead.
+- **Code before docs.** Before planning a test or a change on a pin, port or
+  part, read the firmware that owns it (its module and the pin map). When a
+  sheet, spec or schematic disagrees with the code, or a role (input or
+  output) is unclear, say so and ask; the real board is often ahead of every
+  document. Never send me to the bench on a guess.
+- **Bench mode.** While I'm at the board: one short step at a time (do this,
+  expect that), no long tables or option lists. After each step, update the
+  project memory with the bench state (tool and command, board changes,
+  results so far, next step), so a `/clear` loses nothing.
